@@ -11,6 +11,8 @@
 
   <link rel="stylesheet" href="./styles/style.css">
 
+  <script src="scripts/main.js" type="module" defer></script>
+
 </head>
 
 <body>
@@ -23,13 +25,13 @@
             <span class="input-icon">
               <img src="images/icon-dollar.svg" alt="Dollar Icon">
             </span>
-            <input id="bill" class="input-field text-preset-3" type="number" placeholder="0" />
+            <input id="bill" class="input-field text-preset-3" type="text" placeholder="0" min="0" step="1" />
           </div>
         </div>
 
         <div class="input-container">
           <label class="input-label text-preset-5" for="tip-options">Select Tip %</label>
-          <div id="tip-options">
+          <fieldset id="tip-options">
             <input class="input-radio-tip" type="radio" id="tip-5" name="tip" value="5">
             <label class="radio-label text-preset-3" for="tip-5">5%</label>
             <input class="input-radio-tip" type="radio" id="tip-10" name="tip" value="10">
@@ -42,15 +44,18 @@
             <label class="radio-label text-preset-3" for="tip-50">50%</label>
             <input class="input-radio-tip" type="radio" id="tip-custom" name="tip" value="custom">
             <label class="radio-label text-preset-3" for="tip-custom">Custom</label>
-          </div>
+          </fieldset>
         </div>
         <div class="input-container">
-          <label class="input-label text-preset-5" for="people">Number of People</label>
+          <div class="label-container">
+            <label class="input-label text-preset-5" for="people">Number of People</label>
+            <p id="people-error" class="input-error text-preset-6">Can't be zero</p>
+          </div>
           <div class="input-icon-wrapper">
             <span class="input-icon">
               <img src="images/icon-person.svg" alt="Person Icon">
             </span>
-            <input id="people" class="input-field text-preset-3" type="number" placeholder="1" />
+            <input id="people" class="input-field text-preset-3" type="text" placeholder="0" />
           </div>
         </div>
 
@@ -61,16 +66,16 @@
             <p class="text-preset-5">Tip Amount</p>
             <span class="text-preset-6 amount-subtitle">/ person</span>
           </div>
-          <p class="amount-value text-preset-1">$0.00</p>
+          <p id="tip-amount-value" class="amount-value text-preset-1">$0.00</p>
         </div>
         <div class="amount-container">
           <div>
             <p class="text-preset-5">Total</p>
             <span class="text-preset-6 amount-subtitle">/ person</span>
           </div>
-          <p class="amount-value text-preset-1">$0.00</p>
+          <p id="total-amount-value" class="amount-value text-preset-1">$0.00</p>
         </div>
-        <button class="text-preset-4 reset-button">Reset</button>
+        <button id="reset-button" class="text-preset-4 reset-button">Reset</button>
       </div>
     </div>
 
