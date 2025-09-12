@@ -1,6 +1,7 @@
 export default class TipsMediator {
     #tipsView;
     #totalView;
+    #btnResetView;
 
     #bill = 0.0;
     #tips = 0.0;
@@ -11,9 +12,12 @@ export default class TipsMediator {
     static PersonsChangedEvent = 'personsChanged';
     static ResetEvent = 'reset';
 
-    constructor(tipsView, totalView) {
+    constructor(tipsView, totalView, btnResetView) {
         this.#tipsView = tipsView;
         this.#totalView = totalView;
+        this.#btnResetView = btnResetView;
+
+        this.#btnResetView.disabled = true;
     }
 
     notify(event, value) {
@@ -33,6 +37,8 @@ export default class TipsMediator {
                 this.#persons = 1;
                 break;
         }
+
+        this.#btnResetView.disabled = this.#bill === 0 && this.#tips === 0 && this.#persons <= 1;
 
         if (this.#persons === 0) return;
 

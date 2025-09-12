@@ -12,7 +12,7 @@ const tipOptions = document.getElementById('tip-options');
 const tipCustom = document.getElementById('tip-custom')
 
 tipCustom.checked = true;
-const mediator = new TipsMediator(tipsView, totalView);
+const mediator = new TipsMediator(tipsView, totalView, resetButton);
 
 /* Event Listeners */
 billInput.addEventListener('input', (event) => {
