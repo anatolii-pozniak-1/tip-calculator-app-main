@@ -1,12 +1,27 @@
 @import url('./theme.css');
 
-main {
+body {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     width: 100vw;
+    background-color: var(--grey-200);
 }
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    gap: 87px;
+}
+@media screen and (max-width: 768px) {
+    main {
+        gap: 40px;
+    }
+}
+
 
 #splitter {
     background-color: var(--white);
@@ -210,6 +225,7 @@ main {
 .amount-subtitle {
     color: var(--grey-400);
 }
+
 #reset-button {
     background-color: var(--green-400);
     border-color: transparent;
